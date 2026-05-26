@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Configurações — LinkedIn Easy Apply Bot</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <span class="logo">🤖</span>
+      <div>
+        <h1>LinkedIn Easy Apply Bot</h1>
+        <p>Configure suas respostas padrão para candidaturas</p>
+      </div>
+    </header>
+
+    <div class="saved-toast" id="saved-toast">✅ Configurações salvas!</div>
+
+    <!-- Perfil do Usuário -->
+    <section class="card">
+      <h2>👤 Perfil</h2>
+      <p class="section-desc">Dados usados para preencher campos automáticos nas candidaturas.</p>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="phone">Telefone / WhatsApp</label>
+          <input type="tel" id="phone" placeholder="+55 11 99999-9999" />
+        </div>
+
+        <div class="form-group">
+          <label for="city">Cidade / Localização</label>
+          <input type="text" id="city" placeholder="São Paulo, SP" />
+        </div>
+
+        <div class="form-group">
+          <label for="expected-salary">Pretensão salarial</label>
+          <input type="text" id="expected-salary" placeholder="ex: 8000" />
+        </div>
+
+        <div class="form-group">
+          <label for="years-experience">Anos de experiência</label>
+          <input type="number" id="years-experience" placeholder="ex: 5" min="0" max="50" />
+        </div>
+
+        <div class="form-group">
+          <label for="availability">Disponibilidade para início</label>
+          <select id="availability">
+            <option value="Imediata">Imediata</option>
+            <option value="15 dias">15 dias</option>
+            <option value="30 dias">30 dias</option>
+            <option value="60 dias">60 dias</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="linkedin-url">URL do seu perfil LinkedIn</label>
+          <input type="url" id="linkedin-url" placeholder="https://linkedin.com/in/seuperfil" />
+        </div>
+
+        <div class="form-group">
+          <label for="portfolio">Portfolio / GitHub / Website</label>
+          <input type="url" id="portfolio" placeholder="https://github.com/seuperfil" />
+        </div>
+
+        <div class="form-group">
+          <label for="cpf-cnpj">CPF/CNPJ (para vagas PJ)</label>
+          <input type="text" id="cpf-cnpj" placeholder="000.000.000-00" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Respostas Customizadas -->
+    <section class="card">
+      <h2>💬 Respostas para Perguntas Específicas</h2>
+      <p class="section-desc">
+        Adicione pares de "pergunta → resposta" para campos específicos de alguns formulários.
+        O bot detecta a pergunta pelo texto e usa sua resposta.
+      </p>
+
+      <div id="custom-answers-list"></div>
+
+      <button class="btn-add" id="add-answer-btn">+ Adicionar resposta</button>
+    </section>
+
+    <!-- Feature 2: Múltiplos Currículos -->
+    <section class="card">
+      <h2>📄 Currículos</h2>
+      <p class="section-desc">
+        Adicione seus currículos. O bot seleciona o mais adequado com base nas palavras-chave
+        do título da vaga. Sem match, usa o primeiro como padrão.
+      </p>
+
+      <div class="storage-warning" id="resumes-storage-warning" style="display:none">
+        ⚠️ Uso de armazenamento acima de 8 MB. Remova currículos para liberar espaço.
+      </div>
+
+      <div id="resumes-list"></div>
+
+      <label class="btn-add resume-upload-label">
+        + Adicionar currículo (PDF, DOC, DOCX)
+        <input
+          type="file"
+          id="resume-file-input"
+          accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+          style="display:none"
+        />
+      </label>
+    </section>
+
+    <!-- Comportamento -->
+    <section class="card">
+      <h2>⚙️ Comportamento</h2>
+
+      <div class="form-group toggle-group">
+        <div>
+          <label>Pular vagas já candidatadas</label>
+          <p class="hint">Detecta e ignora vagas onde você já se candidatou</p>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="skip-applied" checked />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="form-group toggle-group">
+        <div>
+          <label>Pular se não tiver Easy Apply</label>
+          <p class="hint">Ignora vagas que redirecionam para sites externos</p>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="skip-no-easy-apply" checked />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <!-- Feature 1: Logs de Desenvolvedor -->
+      <div class="form-group toggle-group">
+        <div>
+          <label>Logs de desenvolvedor</label>
+          <p class="hint">Exibe mensagens de debug no console do navegador (F12 → Console)</p>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="dev-logs" />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button class="btn-save" id="save-btn">💾 Salvar Configurações</button>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

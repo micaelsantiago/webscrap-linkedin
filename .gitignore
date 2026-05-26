@@ -1,0 +1,12 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Node (caso futuramente adicione build tools)
+node_modules/
+dist/
+*.zip

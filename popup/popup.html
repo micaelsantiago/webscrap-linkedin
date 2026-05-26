@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkedIn Easy Apply Bot</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup-container">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="header-left">
+        <span class="logo">🤖</span>
+        <div>
+          <div class="title">LinkedIn Bot</div>
+          <div class="subtitle">Easy Apply Automático</div>
+        </div>
+      </div>
+      <a href="#" class="settings-link" id="open-settings" title="Configurações">⚙️</a>
+    </div>
+
+    <!-- Status Banner -->
+    <div class="status-banner" id="status-banner" data-state="idle">
+      <span class="status-dot" id="status-dot"></span>
+      <span id="status-text">Pronto para iniciar</span>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card stat-applied">
+        <div class="stat-number" id="stat-applied">0</div>
+        <div class="stat-label">Enviadas</div>
+      </div>
+      <div class="stat-card stat-skipped">
+        <div class="stat-number" id="stat-skipped">0</div>
+        <div class="stat-label">Ignoradas</div>
+      </div>
+      <div class="stat-card stat-errors">
+        <div class="stat-number" id="stat-errors">0</div>
+        <div class="stat-label">Erros</div>
+      </div>
+    </div>
+
+    <!-- Configurações rápidas -->
+    <div class="quick-config">
+      <div class="config-row">
+        <label class="config-label" for="keyword-filter">Filtrar por cargo (opcional)</label>
+        <input
+          type="text"
+          id="keyword-filter"
+          class="config-input"
+          placeholder="ex: Desenvolvedor, Frontend, Python"
+        />
+      </div>
+      <div class="config-row">
+        <label class="config-label" for="delay-slider">
+          Delay entre vagas: <span id="delay-value">3</span>s
+        </label>
+        <input
+          type="range"
+          id="delay-slider"
+          class="config-slider"
+          min="1"
+          max="10"
+          value="3"
+          step="1"
+        />
+      </div>
+      <div class="config-row">
+        <label class="config-label" for="max-apps">
+          Limite de candidaturas
+          <span id="max-apps-badge" class="limit-badge limit-infinite">∞ Ilimitado</span>
+        </label>
+        <input
+          type="number"
+          id="max-apps"
+          class="config-input"
+          placeholder="0 ou vazio = ilimitado"
+          min="0"
+          max="9999"
+        />
+      </div>
+      <div class="config-row toggle-row">
+        <label class="config-label" for="auto-next-page">Ir para próxima página</label>
+        <label class="toggle">
+          <input type="checkbox" id="auto-next-page" checked />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Alerta -->
+    <div class="alert" id="alert-box" style="display:none"></div>
+
+    <!-- Botão principal -->
+    <button class="btn-main" id="main-btn" disabled>
+      <span id="btn-icon">▶</span>
+      <span id="btn-text">Iniciar Bot</span>
+    </button>
+
+    <!-- Aviso -->
+    <div class="footer-note">
+      ⚠️ Acesse a área de vagas do LinkedIn para ativar
+    </div>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,382 @@
+/* Overlay flutuante do LinkedIn Bot */
+
+#linkedin-bot-overlay {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 280px;
+  background: #1a1a2e;
+  border: 1px solid #0077b5;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 119, 181, 0.3);
+  z-index: 99999;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  color: #fff;
+  overflow: hidden;
+  animation: lbot-slide-in 0.3s ease;
+}
+
+@keyframes lbot-slide-in {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.lbot-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #0077b5;
+  font-weight: 600;
+}
+
+.lbot-icon {
+  font-size: 16px;
+}
+
+.lbot-title {
+  flex: 1;
+  font-size: 14px;
+}
+
+.lbot-close {
+  background: rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: #fff;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.lbot-close:hover {
+  background: rgba(255,255,255,0.35);
+}
+
+.lbot-body {
+  padding: 12px;
+}
+
+.lbot-status {
+  color: #b0c4d8;
+  font-size: 12px;
+  margin-bottom: 10px;
+  line-height: 1.4;
+  min-height: 18px;
+  word-break: break-word;
+}
+
+.lbot-stats {
+  display: flex;
+  gap: 8px;
+}
+
+.lbot-stat {
+  flex: 1;
+  text-align: center;
+  padding: 6px 4px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lbot-applied  { background: rgba(0, 165, 80, 0.2);  color: #00d668; }
+.lbot-skipped  { background: rgba(245, 166, 35, 0.2); color: #f5a623; }
+.lbot-errors   { background: rgba(231, 76, 60, 0.2);  color: #ff6b6b; }
+
+/* Estados do overlay */
+#linkedin-bot-overlay[data-state="running"] .lbot-header {
+  background: #0077b5;
+  animation: lbot-pulse 2s infinite;
+}
+
+#linkedin-bot-overlay[data-state="done"] .lbot-header {
+  background: #00875a;
+}
+
+#linkedin-bot-overlay[data-state="stopped"] .lbot-header {
+  background: #5a5a6b;
+}
+
+@keyframes lbot-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Diálogo de Perguntas Adicionais (question-prompt.js)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Backdrop */
+#lbot-question-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+#lbot-question-overlay.lbot-qo-visible {
+  opacity: 1;
+}
+
+/* Caixa do diálogo */
+#lbot-question-dialog {
+  background: #fff;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  transform: translateY(12px) scale(0.98);
+  transition: transform 0.25s ease;
+}
+
+#lbot-question-overlay.lbot-qo-visible #lbot-question-dialog {
+  transform: translateY(0) scale(1);
+}
+
+/* Cabeçalho */
+.lbot-qd-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px 16px;
+  background: linear-gradient(135deg, #0077b5 0%, #005e93 100%);
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.lbot-qd-icon {
+  font-size: 24px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.lbot-qd-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.lbot-qd-subtitle {
+  font-size: 12px;
+  opacity: 0.85;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 380px;
+}
+
+/* Corpo */
+.lbot-qd-body {
+  padding: 20px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lbot-qd-desc {
+  margin: 0;
+  font-size: 13px;
+  color: #555;
+  line-height: 1.5;
+}
+
+.lbot-qd-desc strong {
+  color: #0077b5;
+}
+
+/* Lista de perguntas */
+.lbot-questions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Item de pergunta */
+.lbot-q-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.lbot-q-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #333;
+  line-height: 1.4;
+}
+
+.lbot-q-required {
+  color: #c0392b;
+}
+
+.lbot-q-select {
+  padding: 8px 10px;
+  border: 1.5px solid #ccc;
+  border-radius: 7px;
+  font-size: 13px;
+  color: #222;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+  appearance: auto;
+}
+
+.lbot-q-select:focus {
+  border-color: #0077b5;
+  box-shadow: 0 0 0 3px rgba(0, 119, 181, 0.15);
+}
+
+/* Estado de erro por item */
+.lbot-q-item--error .lbot-q-select {
+  border-color: #e74c3c;
+  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.12);
+}
+
+/* Input de texto / número */
+.lbot-q-input {
+  padding: 8px 10px;
+  border: 1.5px solid #ccc;
+  border-radius: 7px;
+  font-size: 13px;
+  color: #222;
+  background: #fff;
+  width: 100%;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+  font-family: inherit;
+}
+
+.lbot-q-input:focus {
+  border-color: #0077b5;
+  box-shadow: 0 0 0 3px rgba(0, 119, 181, 0.15);
+}
+
+.lbot-q-item--error .lbot-q-input {
+  border-color: #e74c3c;
+  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.12);
+}
+
+.lbot-q-textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+/* Remove spinner no input number */
+.lbot-q-input[type="number"]::-webkit-inner-spin-button,
+.lbot-q-input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+
+.lbot-q-item-error {
+  display: none;
+  font-size: 11.5px;
+  color: #e74c3c;
+  font-weight: 500;
+}
+
+.lbot-q-item--error .lbot-q-item-error {
+  display: block;
+}
+
+/* Erro global */
+.lbot-qd-global-error {
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  background: #fdf0ef;
+  border: 1px solid #f5c6c2;
+  border-radius: 8px;
+  font-size: 12.5px;
+  color: #c0392b;
+  font-weight: 500;
+}
+
+/* Salvar resposta */
+.lbot-save-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  color: #666;
+  line-height: 1.4;
+  padding: 10px 12px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+.lbot-save-row input[type="checkbox"] {
+  margin-top: 1px;
+  flex-shrink: 0;
+  accent-color: #0077b5;
+  cursor: pointer;
+}
+
+/* Rodapé */
+.lbot-qd-footer {
+  display: flex;
+  gap: 10px;
+  padding: 14px 20px;
+  background: #f7f8fa;
+  border-top: 1px solid #e5e7eb;
+  flex-shrink: 0;
+}
+
+.lbot-qd-btn {
+  flex: 1;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s, transform 0.1s, box-shadow 0.18s;
+  line-height: 1.3;
+}
+
+.lbot-qd-btn:active {
+  transform: scale(0.97);
+}
+
+.lbot-qd-btn-cancel {
+  background: #f0f0f0;
+  color: #555;
+  border: 1.5px solid #ddd;
+}
+
+.lbot-qd-btn-cancel:hover {
+  background: #e74c3c;
+  color: #fff;
+  border-color: #e74c3c;
+  box-shadow: 0 2px 8px rgba(231, 76, 60, 0.25);
+}
+
+.lbot-qd-btn-confirm {
+  background: #0077b5;
+  color: #fff;
+}
+
+.lbot-qd-btn-confirm:hover {
+  background: #005e93;
+  box-shadow: 0 2px 10px rgba(0, 119, 181, 0.35);
+}
